@@ -2,4 +2,6 @@
 
 Sitio público de presentación y documentación de **Hilvanor** (*by Quality Vanguard*), desplegado con GitHub Pages.
 
-El motor CLI permanece en un repositorio privado; este repositorio contiene únicamente la web estática de documentación y arquitectura.
+- **Sitio en vivo:** https://quality-vanguard-uy.github.io/hilvanor-docs/
+- **Documentación (`quality-vanguard-uy/hilvanor-docs`):** repositorio **público** (autoría `Quality Vanguard`).
+- **Motor CLI (`quality-vanguard-uy/hilvanor`):** repositorio **privado**.
