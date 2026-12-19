@@ -285,12 +285,12 @@
             <p>En lugar de inflar el CI con tests lentos y frágiles, se invierte cobertura <code>api-test</code> y <code>e2e</code> exactamente donde el riesgo de negocio lo justifica.</p>
           </div>
           <div class="impact-item">
-            <h3>Reanudación y reversibilidad inmediata</h3>
-            <p><code>PROGRESS.md</code> permite retomar una tarea en cualquier momento y cada checkpoint registra el SHA completo listo para <code>git revert</code>. Al finalizar el plan, los archivos de trabajo se limpian automáticamente y se conserva <code>EVIDENCIA.md</code>.</p>
+            <h3>Verificación cruzada y CI con SARIF 2.1.0</h3>
+            <p>Levanta servicios <code>back</code> + <code>front</code> con healthcheck HTTP antes de ejecutar E2E y apaga todo limpiamente. En GitHub Actions, <code>hv pr-check</code> audita PRs en paralelo, comenta hallazgos y exporta <strong>SARIF 2.1.0</strong> a Code Scanning.</p>
           </div>
           <div class="impact-item">
-            <h3>Transparencia ejecutiva</h3>
-            <p><code>hv reporte</code> y <code>hv pr</code> entregan trazabilidad directa (<em>Criterio -&gt; Criticidad -&gt; Task/Jira -&gt; Evidencia observada -&gt; Rollback</em>) sin ruido técnico ni menciones a IA en commits o PRs.</p>
+            <h3>Transparencia ejecutiva y control de costos</h3>
+            <p>Compatible con <strong>Jira, Linear, GitHub Issues y Azure DevOps</strong>. <code>hv pr --abrir</code>, <code>hv reporte</code> y <code>hv costos</code> entregan trazabilidad completa (<em>Criterio -&gt; Evidencia -&gt; Rollback</em>) y consumo real de tokens/USD por etapa y agente.</p>
           </div>
         </div>
       </div>
@@ -324,9 +324,10 @@ hv materializar
 # 4. Aprobación humana (commit Conventional Commits + SHA de revert)
 hv aprobar checkpoint CP1
 
-# 5. Generar cuerpo de PR con evidencia y reporte de trazabilidad
-hv pr
-hv reporte</code></pre>
+# 5. Abrir PR en GitHub con evidencia, reporte y costos por etapa
+hv pr --abrir --base develop
+hv reporte
+hv costos</code></pre>
           </div>
 
           <div class="code-panel">
@@ -346,8 +347,11 @@ hv analizar "Error de redondeo en total" --lane hotfix
 # Re-ejecutar solo los auditores tras un ajuste manual
 hv revisar CP1
 
-# Auditar cualquier rama o PR en local o GitHub Actions (sin plan.json)
-hv pr-check --base origin/develop --dir .
+# Verificación cruzada (levanta back + front, corre qa y apaga servicios)
+hv verificar qa
+
+# Auditar cualquier rama o PR en local o GitHub Actions (Markdown + SARIF)
+hv pr-check --base origin/develop --dir . --sarif .hilvanor/pr-check.sarif
 
 # Consultar estado y punto de reanudación
 hv estado</code></pre>
