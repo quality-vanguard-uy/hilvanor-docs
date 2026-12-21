@@ -442,6 +442,61 @@ code {
 }
 .code-panel pre code { background: transparent; padding: 0; color: inherit; }
 
+/* Pricing */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+  align-items: stretch;
+}
+.price-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem 1.35rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.price-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.price-featured {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--surface) 45%);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+}
+.price-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+.price-badge.featured { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+.price-card h3 { margin: 0 0 0.45rem; font-size: 1.15rem; }
+.price-amount { display: flex; align-items: baseline; gap: 0.35rem; margin-bottom: 0.75rem; }
+.price-amount strong { font-family: var(--font-mono); font-size: 1.85rem; color: var(--text); letter-spacing: -0.02em; }
+.price-amount span { font-size: 0.82rem; color: var(--muted); }
+.price-desc { margin: 0 0 1.15rem; color: var(--muted); font-size: 0.86rem; min-height: 3.8em; }
+.price-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  color: #cfd5dd;
+  flex: 1;
+}
+.price-list li { position: relative; padding-left: 1.1rem; }
+.price-list li::before { content: '✓'; position: absolute; left: 0; color: var(--emerald); font-weight: 700; }
+.price-btn { width: 100%; margin-top: auto; }
+
 /* CTA */
 .cta-section { padding: 4.5rem 0; }
 .cta-box {
@@ -477,7 +532,7 @@ code {
 @media (max-width: 960px) {
   .hero-grid, .matrix-layout, .usage-grid, .cta-box { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
   .cta-actions { align-items: flex-start; }
-  .cards-4, .pipeline, .reviewers-grid, .impact-grid { grid-template-columns: 1fr; }
+  .cards-4, .pipeline, .reviewers-grid, .impact-grid, .pricing-grid { grid-template-columns: 1fr; }
   .nav { display: none; }
   .brand-sub { display: none; }
 }
