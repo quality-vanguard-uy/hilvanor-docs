@@ -73,3 +73,68 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
     }
   });
 });
+
+// --- Billing banners (?billing=success | ?billing=cancel) y Paddle.js v2 (?_ptxn=txn_...) ---
+// Pegá acá tu Client-side Token de Paddle (test_... para Sandbox o live_... para Producción).
+const PADDLE_CLIENT_TOKEN = '';
+
+function mostrarBannerBilling(tipo, mensaje) {
+  const banner = document.getElementById('billing-banner');
+  const text = document.getElementById('billing-banner-text');
+  if (!banner || !text) return;
+  banner.classList.remove('is-success', 'is-cancel');
+  banner.classList.add(tipo === 'success' ? 'is-success' : 'is-cancel');
+  text.textContent = mensaje;
+  banner.hidden = false;
+}
+
+function limpiarQueryBilling() {
+  const url = new URL(window.location.href);
+  let cambio = false;
+  for (const param of ['billing', '_ptxn']) {
+    if (url.searchParams.has(param)) {
+      url.searchParams.delete(param);
+      cambio = true;
+    }
+  }
+  if (cambio) window.history.replaceState({}, '', url.pathname + (url.search || '') + url.hash);
+}
+
+(function initBilling() {
+  const closeBtn = document.getElementById('billing-banner-close');
+  const banner = document.getElementById('billing-banner');
+  if (closeBtn && banner) {
+    closeBtn.addEventListener('click', () => { banner.hidden = true; });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const billingState = params.get('billing');
+  if (billingState === 'success') {
+    mostrarBannerBilling('success', 'Pago confirmado: tu QV_LICENSE_KEY ya quedó activa con el nuevo plan, sin cambiar tu configuración MCP.');
+    limpiarQueryBilling();
+  } else if (billingState === 'cancel') {
+    mostrarBannerBilling('cancel', 'El proceso de pago fue cancelado. Tu QV_LICENSE_KEY conserva su estado actual; podés reintentarlo cuando quieras.');
+    limpiarQueryBilling();
+  }
+
+  const initPaddle = () => {
+    if (!PADDLE_CLIENT_TOKEN || typeof window.Paddle === 'undefined') return;
+    if (PADDLE_CLIENT_TOKEN.startsWith('test_')) {
+      window.Paddle.Environment.set('sandbox');
+    }
+    window.Paddle.Initialize({
+      token: PADDLE_CLIENT_TOKEN,
+      eventCallback(ev) {
+        if (ev?.name === 'checkout.completed') {
+          mostrarBannerBilling('success', 'Pago confirmado: tu QV_LICENSE_KEY ya quedó activa con el nuevo plan, sin cambiar tu configuración MCP.');
+          limpiarQueryBilling();
+        } else if (ev?.name === 'checkout.closed' && params.has('_ptxn')) {
+          limpiarQueryBilling();
+        }
+      },
+    });
+  };
+
+  if (document.readyState === 'complete') initPaddle();
+  else window.addEventListener('load', initPaddle, { once: true });
+})();

@@ -9,10 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="billing-banner" class="billing-banner" role="status" aria-live="polite" hidden>
+    <div class="container billing-banner-inner">
+      <p id="billing-banner-text"></p>
+      <button type="button" id="billing-banner-close" class="billing-banner-close" aria-label="Cerrar aviso">×</button>
+    </div>
+  </div>
 
   <header class="topbar">
     <div class="container topbar-inner">
@@ -438,7 +446,7 @@ hv estado</code></pre>
         </div>
         <div class="cta-actions">
           <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Contactar en LinkedIn ↗</a>
-          <span class="cta-note"><strong>Quality Vanguard</strong> · Quality Engineering &amp; Automation</span>
+          <span class="cta-note"><strong>Quality Vanguard</strong> · <a href="mailto:quality.vanguard.uy@gmail.com" style="color:var(--amber);text-decoration:none;">quality.vanguard.uy@gmail.com</a></span>
         </div>
       </div>
     </section>
@@ -451,6 +459,7 @@ hv estado</code></pre>
         <a href="./terms.html" style="color:inherit;text-decoration:none;">Terms of Service</a>
         <a href="./privacy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a>
         <a href="./refund.html" style="color:inherit;text-decoration:none;">Refund Policy</a>
+        <a href="mailto:quality.vanguard.uy@gmail.com" style="color:inherit;text-decoration:none;">quality.vanguard.uy@gmail.com</a>
         <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">Quality Vanguard en LinkedIn ↗</a>
       </div>
     </div>

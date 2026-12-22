@@ -8,7 +8,7 @@ if [ "$EMAIL" != "quality-vanguard-uy@users.noreply.github.com" ]; then
 fi
 
 ADDED=$(git diff --cached -U0 --diff-filter=ACM | grep '^+' | grep -v '^+++' || true)
-if printf '%s\n' "$ADDED" | grep -qE '(AIza[0-9A-Za-z_-]{35}|sk-ant-[0-9A-Za-z_-]{20,}|sk-proj-[0-9A-Za-z_-]{20,}|(ghp|gho|ghu|ghs|ghr)_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{40,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)'; then
+if printf '%s\n' "$ADDED" | grep -qE '(AIza[0-9A-Za-z_-]{35}|sk-ant-[0-9A-Za-z_-]{20,}|sk-proj-[0-9A-Za-z_-]{20,}|(sk|rk)_live_[0-9A-Za-z]{20,}|pdl_(live|sdbx)_apikey_[0-9A-Za-z_-]{20,}|pdl_ntfset_[0-9A-Za-z_-]{20,}|whsec_[0-9A-Za-z]{20,}|qv_live_[0-9a-f]{36}|(ghp|gho|ghu|ghs|ghr)_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{40,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)'; then
   echo "✗ [pre-commit] Posible secreto o API key detectado en el commit." >&2
   exit 1
 fi
