@@ -27,7 +27,7 @@
       <a class="brand" href="#inicio">
         <span class="brand-mark">HV</span>
         <span class="brand-text">Hilvanor</span>
-        <span class="brand-sub">by Quality Vanguard</span>
+        <span class="brand-sub">Self-Serve QA &amp; MCP SaaS</span>
       </a>
       <nav class="nav" aria-label="Navegación principal">
         <a href="#problema">Por qué importa</a>
@@ -386,10 +386,10 @@ hv estado</code></pre>
             <ul class="price-list">
               <li>10 ejecuciones / día</li>
               <li>Hasta 25 ejecuciones totales</li>
-              <li>Las 5 tools MCP + SARIF 2.1.0</li>
+              <li>Las 13 tools MCP + 16 agentes (ES / EN)</li>
               <li>Upgrade a pago conservando la misma <code>QV_LICENSE_KEY</code></li>
             </ul>
-            <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost price-btn">Solicitar Trial ↗</a>
+            <button type="button" class="btn btn-ghost price-btn js-plan-trigger" data-plan="trial">Obtener Trial Gratis →</button>
           </article>
 
           <article class="price-card">
@@ -400,10 +400,10 @@ hv estado</code></pre>
             <ul class="price-list">
               <li><strong>35</strong> ejecuciones / día · 500 / mes</li>
               <li>BYOK: Gemini, Claude u OpenAI</li>
-              <li>3 auditores solo lectura en paralelo</li>
+              <li>3 auditores solo lectura + escáner de secretos</li>
               <li>5 días de gracia ante fallo de cobro</li>
             </ul>
-            <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost price-btn">Empezar Solo ↗</a>
+            <button type="button" class="btn btn-ghost price-btn js-plan-trigger" data-plan="solo">Empezar Solo →</button>
           </article>
 
           <article class="price-card price-featured">
@@ -417,7 +417,7 @@ hv estado</code></pre>
               <li>PR Check automático + SARIF en GitHub</li>
               <li>5 días de gracia y reactivación en 1 clic</li>
             </ul>
-            <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-primary price-btn">Elegir Team ↗</a>
+            <button type="button" class="btn btn-primary price-btn js-plan-trigger" data-plan="team">Elegir Team →</button>
           </article>
 
           <article class="price-card">
@@ -431,7 +431,7 @@ hv estado</code></pre>
               <li>Trackers: Jira, Linear, GitHub y Azure DevOps</li>
               <li>Soporte prioritario y reglas a medida</li>
             </ul>
-            <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost price-btn">Hablar con ventas ↗</a>
+            <button type="button" class="btn btn-ghost price-btn js-plan-trigger" data-plan="agency">Activar Agency →</button>
           </article>
         </div>
       </div>
@@ -440,13 +440,13 @@ hv estado</code></pre>
     <section class="cta-section">
       <div class="container cta-box">
         <div>
-          <span class="kicker">Quality Vanguard</span>
-          <h2>¿Querés llevar este nivel de gobierno y QA automatizado a tus repositorios?</h2>
-          <p>Implementamos flujos de ingeniería y testing asistido por IA adaptados a tu stack, tus contratos y tus equipos — con demostración en vivo sobre un requerimiento real.</p>
+          <span class="kicker">Hilvanor SaaS · BYOK</span>
+          <h2>Conectá Hilvanor MCP a tu IDE en 60 segundos</h2>
+          <p>Software SaaS autoservicio para VS Code, Cursor, Claude y Antigravity. Empezá con 3 días de Trial gratis sin tarjeta o activá tu suscripción mensual (Solo, Team o Agency) al instante.</p>
         </div>
         <div class="cta-actions">
-          <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Contactar en LinkedIn ↗</a>
-          <span class="cta-note"><strong>Quality Vanguard</strong> · <a href="mailto:quality.vanguard.uy@gmail.com" style="color:var(--amber);text-decoration:none;">quality.vanguard.uy@gmail.com</a></span>
+          <button type="button" class="btn btn-primary js-plan-trigger" data-plan="trial">Obtener Trial Gratis →</button>
+          <span class="cta-note">Soporte técnico · <a href="mailto:soporte@qualityvanguard.dev" style="color:var(--amber);text-decoration:none;">soporte@qualityvanguard.dev</a></span>
         </div>
       </div>
     </section>
@@ -454,16 +454,62 @@ hv estado</code></pre>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span><strong>Hilvanor</strong> · Quality Engineering &amp; Automated Testing Architecture</span>
+      <span><strong>Hilvanor</strong> · Self-Serve Engineering &amp; QA Governance SaaS</span>
       <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
         <a href="./terms.html" style="color:inherit;text-decoration:none;">Terms of Service</a>
         <a href="./privacy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a>
         <a href="./refund.html" style="color:inherit;text-decoration:none;">Refund Policy</a>
-        <a href="mailto:quality.vanguard.uy@gmail.com" style="color:inherit;text-decoration:none;">quality.vanguard.uy@gmail.com</a>
-        <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">Quality Vanguard en LinkedIn ↗</a>
+        <a href="mailto:soporte@qualityvanguard.dev" style="color:inherit;text-decoration:none;">soporte@qualityvanguard.dev</a>
       </div>
     </div>
   </footer>
+
+  <div id="self-service-modal" class="qv-modal" role="dialog" aria-modal="true" aria-labelledby="ss-title" hidden>
+    <div class="qv-modal-backdrop" data-close-modal></div>
+    <div class="qv-modal-card">
+      <button type="button" class="qv-modal-close" data-close-modal aria-label="Cerrar">×</button>
+      <span class="kicker" id="ss-kicker">Autoservicio Hilvanor</span>
+      <h3 id="ss-title">Empezá tu Trial Gratis (3 días)</h3>
+      <p id="ss-subtitle" class="ss-sub">Generá tu <code>QV_LICENSE_KEY</code> al instante sin tarjeta y conectala en VS Code, Cursor, Claude o Antigravity.</p>
+
+      <form id="ss-form" class="ss-form">
+        <input type="hidden" id="ss-plan" value="trial">
+        <label>
+          <span>Nombre o equipo</span>
+          <input type="text" id="ss-name" required placeholder="Ej. Quality Vanguard">
+        </label>
+        <label>
+          <span>Email corporativo o personal</span>
+          <input type="email" id="ss-email" required placeholder="tu@empresa.com">
+        </label>
+        <label>
+          <span>Idioma preferido del MCP</span>
+          <select id="ss-lang">
+            <option value="es">Español (es)</option>
+            <option value="en">English (en)</option>
+            <option value="pt">Português (pt)</option>
+          </select>
+        </label>
+        <label id="ss-key-wrap" hidden>
+          <span>QV_LICENSE_KEY existente (opcional, para upgrade)</span>
+          <input type="text" id="ss-existing-key" placeholder="qv_trial_...">
+        </label>
+        <p id="ss-error" class="ss-error" hidden></p>
+        <button type="submit" id="ss-submit" class="btn btn-primary" style="width:100%;">Generar Trial ahora →</button>
+      </form>
+
+      <div id="ss-result" class="ss-result" hidden>
+        <p class="ss-ok"><strong>✓ ¡Licencia generada!</strong> Guardá tu <code>QV_LICENSE_KEY</code>:</p>
+        <div class="ss-key-box">
+          <code id="ss-key-out"></code>
+          <button type="button" id="ss-copy-key" class="btn btn-ghost">Copiar key</button>
+        </div>
+        <p class="ss-sub" style="margin-top:0.85rem;">Pegá esto en <code>.vscode/mcp.json</code> (VS Code) o en tu config MCP de Cursor / Claude:</p>
+        <pre class="ss-code"><code id="ss-snippet"></code></pre>
+        <button type="button" id="ss-copy-snippet" class="btn btn-primary" style="width:100%;">Copiar configuración MCP</button>
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
 </body>

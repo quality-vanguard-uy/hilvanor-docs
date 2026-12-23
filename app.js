@@ -138,3 +138,122 @@ function limpiarQueryBilling() {
   if (document.readyState === 'complete') initPaddle();
   else window.addEventListener('load', initPaddle, { once: true });
 })();
+
+
+// --- Autoservicio Trial & Checkout (conectado al Worker MCP) ---
+const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
+
+(function initSelfService() {
+  const modal = document.getElementById('self-service-modal');
+  const form = document.getElementById('ss-form');
+  const resultBox = document.getElementById('ss-result');
+  const planInput = document.getElementById('ss-plan');
+  const titleEl = document.getElementById('ss-title');
+  const subEl = document.getElementById('ss-subtitle');
+  const keyWrap = document.getElementById('ss-key-wrap');
+  const submitBtn = document.getElementById('ss-submit');
+  const errEl = document.getElementById('ss-error');
+  const keyOut = document.getElementById('ss-key-out');
+  const snippetOut = document.getElementById('ss-snippet');
+  if (!modal || !form) return;
+
+  const PLAN_META = {
+    trial: { title: 'Empezá tu Trial Gratis (3 días)', sub: 'Generá tu QV_LICENSE_KEY al instante sin tarjeta (10 req/día · 25 totales).', btn: 'Generar Trial ahora →', isPaid: false },
+    solo: { title: 'Suscripción Plan Solo (USD 10 / mes)', sub: '35 ejecuciones/día · 500/mes con tu propia API key (BYOK).', btn: 'Continuar al pago seguro →', isPaid: true },
+    team: { title: 'Suscripción Plan Team (USD 39 / mes)', sub: '120 ejecuciones/día · 2.000/mes · usuarios y repos ilimitados.', btn: 'Continuar al pago seguro →', isPaid: true },
+    agency: { title: 'Suscripción Plan Agency (USD 129 / mes)', sub: '350 ejecuciones/día · 6.000/mes · multi-cliente sin límite de asientos.', btn: 'Continuar al pago seguro →', isPaid: true },
+  };
+
+  function openModal(plan) {
+    const meta = PLAN_META[plan] || PLAN_META.trial;
+    planInput.value = plan;
+    titleEl.textContent = meta.title;
+    subEl.textContent = meta.sub;
+    submitBtn.textContent = meta.btn;
+    keyWrap.hidden = !meta.isPaid;
+    errEl.hidden = true;
+    resultBox.hidden = true;
+    form.hidden = false;
+    modal.hidden = false;
+  }
+
+  function closeModal() { modal.hidden = true; }
+
+  document.querySelectorAll('.js-plan-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(btn.dataset.plan || 'trial'));
+  });
+  modal.querySelectorAll('[data-close-modal]').forEach((el) => el.addEventListener('click', closeModal));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.hidden = true;
+    const plan = planInput.value;
+    const cliente = document.getElementById('ss-name').value.trim();
+    const email = document.getElementById('ss-email').value.trim();
+    const lang = document.getElementById('ss-lang').value;
+    const existingKey = document.getElementById('ss-existing-key').value.trim();
+    const prevBtn = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Procesando...';
+
+    try {
+      const endpoint = plan === 'trial' ? '/public/trial' : '/public/checkout';
+      const payload = plan === 'trial'
+        ? { cliente, email, lang }
+        : { plan, cliente, email, lang, ...(existingKey ? { licenseKey: existingKey } : {}) };
+      const r = await fetch(`${MCP_API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.error || `Error HTTP ${r.status}`);
+
+      if (plan === 'trial') {
+        keyOut.textContent = data.licenseKey;
+        const snippet = JSON.stringify({
+          servers: {
+            hilvanor: {
+              type: 'http',
+              url: data.mcpUrl || `${MCP_API_BASE}/mcp`,
+              headers: {
+                'X-QV-License-Key': data.licenseKey,
+                'X-LLM-Provider': 'gemini',
+                'X-LLM-Key': '<TU_API_KEY_GEMINI_CLAUDE_O_OPENAI>',
+                'X-HV-Lang': lang,
+              },
+            },
+          },
+        }, null, 2);
+        snippetOut.textContent = snippet;
+        form.hidden = true;
+        resultBox.hidden = false;
+      } else if (data.checkoutUrl) {
+        if (PADDLE_CLIENT_TOKEN && typeof window.Paddle !== 'undefined' && data.transactionId) {
+          closeModal();
+          window.Paddle.Checkout.open({ transactionId: data.transactionId });
+        } else {
+          window.location.href = data.checkoutUrl;
+        }
+      }
+    } catch (err) {
+      errEl.textContent = err.message || 'No se pudo completar la solicitud. Escribinos a soporte@qualityvanguard.dev.';
+      errEl.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevBtn;
+    }
+  });
+
+  const copyText = async (txt, btn) => {
+    try {
+      await navigator.clipboard.writeText(txt);
+      const prev = btn.textContent;
+      btn.textContent = 'Copiado ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    } catch { /* ignore */ }
+  };
+  document.getElementById('ss-copy-key')?.addEventListener('click', (e) => copyText(keyOut.textContent, e.currentTarget));
+  document.getElementById('ss-copy-snippet')?.addEventListener('click', (e) => copyText(snippetOut.textContent, e.currentTarget));
+})();
