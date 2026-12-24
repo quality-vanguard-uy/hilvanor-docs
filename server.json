@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.quality-vanguard-uy/hilvanor",
   "title": "Hilvanor — QA Governance & PR Security MCP",
-  "description": "Checkpoint-driven software engineering & automated QA governance: requirement analysis, test criticality matrices, 3 parallel read-only PR auditors (SARIF 2.1.0), deterministic secret scanner, and multi-language support (EN/ES/PT+).",
+  "description": "Checkpoint-driven QA governance, test planning & 3 read-only PR security auditors (SARIF 2.1.0).",
   "version": "0.3.0",
   "websiteUrl": "https://hilvanor.qualityvanguard.dev/",
   "repository": {
