@@ -312,14 +312,38 @@
       <div class="container">
         <div class="section-head">
           <span class="kicker">06 · Cómo se usa</span>
-          <h2>Conectá Hilvanor en 60 segundos desde tu IDE o terminal con IA</h2>
-          <p class="section-sub">Con <strong>BYOK (Bring Your Own Key)</strong> usás tu propia API key de <strong>Gemini</strong> (Google AI Studio), <strong>Anthropic</strong> (Claude) u <strong>OpenAI</strong>. Tu key y tu código viajan cifrados en memoria y nunca se guardan.</p>
+          <h2>Conectá Hilvanor en 60 segundos — sin API Key externa</h2>
+          <p class="section-sub"><strong>No necesitás pagar ninguna API key aparte:</strong> con tu licencia de Hilvanor (<code>X-QV-License-Key</code>) funciona directo sobre la suscripción que ya usás en <strong>Antigravity (agy), Claude Code, Cursor o VS Code</strong>. Si además querés modo BYOK (Gemini, Claude u OpenAI), podés pasar <code>X-LLM-Key</code> de forma opcional.</p>
         </div>
 
         <div class="usage-grid">
           <div class="code-panel">
             <div class="code-head">
-              <span>1 · Con API Key (BYOK) en VS Code / Cursor (.vscode/mcp.json)</span>
+              <span>1 · Sin API Key (recomendado) en Antigravity (agy) / Claude Code</span>
+              <button class="copy-btn" data-copy="#cmd-terminal">Copiar</button>
+            </div>
+            <pre id="cmd-terminal"><code># A) Antigravity (agy) -&gt; guardar en ~/.gemini/config/mcp_config.json
+{
+  "mcpServers": {
+    "hilvanor": {
+      "url": "https://mcp.qualityvanguard.dev/mcp",
+      "headers": {
+        "X-QV-License-Key": "&lt;TU_QV_LICENSE_KEY&gt;",
+        "X-HV-Lang": "es"
+      }
+    }
+  }
+}
+
+# B) Claude Code en terminal (1 solo comando, sin X-LLM-Key)
+claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
+  --header "X-QV-License-Key: &lt;TU_QV_LICENSE_KEY&gt;" \
+  --header "X-HV-Lang: es"</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-head">
+              <span>2 · En VS Code / Cursor (.vscode/mcp.json) — BYOK opcional</span>
               <button class="copy-btn" data-copy="#cmd-vscode">Copiar</button>
             </div>
             <pre id="cmd-vscode"><code>{
@@ -329,42 +353,40 @@
       "url": "https://mcp.qualityvanguard.dev/mcp",
       "headers": {
         "X-QV-License-Key": "&lt;TU_QV_LICENSE_KEY&gt;",
-        "X-LLM-Provider": "gemini",
-        "X-LLM-Key": "&lt;TU_API_KEY_GEMINI_CLAUDE_O_OPENAI&gt;",
         "X-HV-Lang": "es"
+        // Opcional (solo si querés modo BYOK directo):
+        // "X-LLM-Provider": "gemini",
+        // "X-LLM-Key": "&lt;TU_API_KEY_OPCIONAL&gt;"
       }
     }
   }
 }</code></pre>
           </div>
+        </div>
 
-          <div class="code-panel">
-            <div class="code-head">
-              <span>2 · En Terminal con IA: Antigravity (agy) y Claude Code</span>
-              <button class="copy-btn" data-copy="#cmd-terminal">Copiar</button>
-            </div>
-            <pre id="cmd-terminal"><code># A) Antigravity CLI (agy) -&gt; guardar en ~/.gemini/config/mcp_config.json
-{
-  "mcpServers": {
-    "hilvanor": {
-      "url": "https://mcp.qualityvanguard.dev/mcp",
-      "headers": {
-        "X-QV-License-Key": "&lt;TU_QV_LICENSE_KEY&gt;",
-        "X-LLM-Provider": "gemini",
-        "X-LLM-Key": "&lt;TU_API_KEY&gt;",
-        "X-HV-Lang": "es"
-      }
-    }
-  }
-}
-
-# B) Claude Code en terminal (1 solo comando)
-claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
-  --header "X-QV-License-Key: &lt;TU_QV_LICENSE_KEY&gt;" \
-  --header "X-LLM-Provider: gemini" \
-  --header "X-LLM-Key: &lt;TU_API_KEY&gt;" \
-  --header "X-HV-Lang: es"</code></pre>
+        <div class="scan-showcase">
+          <div class="scan-copy">
+            <span class="pill pill-yes">Sin API Key · Usa tu suscripción del IDE</span>
+            <h3>Así se ve en acción: escaneo inteligente de repos con <code>hv_contexto</code></h3>
+            <p class="scan-lead">Al escribir <code>hv_contexto</code> en tu IDE o terminal con IA, Hilvanor te hace 2 preguntas rápidas antes de gastar llamadas de tu plan y escala automáticamente según el tamaño del proyecto:</p>
+            <ol class="scan-steps">
+              <li><strong>Solo pegás tu <code>X-QV-License-Key</code>:</strong> no necesitás <code>X-LLM-Key</code>. Corre directo sobre tu suscripción de Antigravity, Claude Code, Cursor o VS Code.</li>
+              <li><strong>Elegís la fuente y el formato de salida:</strong> podés escanear el repo automáticamente y decidir si querés <strong>guardar un documento <code>.md</code></strong>, <strong>solo imprimir en pantalla</strong> o una instrucción a medida (ej. actualizar <code>AGENTS.md</code>).</li>
+              <li><strong>División automática en subagentes por tamaño del repo:</strong>
+                <ul class="scan-thresholds">
+                  <li><code>≤ 40 archivos</code> → <strong>1 agente</strong> lee manifiestos, estructura y entrypoints.</li>
+                  <li><code>41 – 150 archivos</code> → <strong>2–3 subagentes en paralelo</strong> por capa (<code>back</code>, <code>front</code>, <code>tests/infra</code>).</li>
+                  <li><code>&gt; 150 archivos</code> o monorepo → <strong>4–6 subagentes en paralelo</strong> por módulo (Map-Reduce).</li>
+                </ul>
+              </li>
+              <li><strong>1 sola llamada a tu cuota:</strong> los subagentes corren localmente en tu IDE, consolidan el resumen y llaman <strong>una única vez</strong> a <code>hv_contexto</code> sin quemar tu trial ni generar costos extra.</li>
+            </ol>
           </div>
+
+          <figure class="scan-figure">
+            <img src="assets/hv-contexto-scan.png" alt="Captura real de hv_contexto en Antigravity preguntando si escanear el repositorio automáticamente y cómo entregar el resultado" loading="lazy" />
+            <figcaption>Captura real en Antigravity: solo escribiendo <code>hv_contexto</code> (sin API key), el asistente pregunta si escanear el repo, elige el formato de salida y cuenta los archivos para decidir cuántos subagentes usar.</figcaption>
+          </figure>
         </div>
 
         <div class="tools-ref">
@@ -387,8 +409,8 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
                 </tr>
                 <tr>
                   <td><code>hv_contexto</code></td>
-                  <td>Onboarding inicial: entrevista o ingiere un <code>.md</code> / URL pública para consolidar reglas de negocio y estándares de tu empresa.</td>
-                  <td><em>"Ejecutá <code>hv_contexto</code> con nuestras reglas en <code>empresa/reglas.md</code>."</em></td>
+                  <td>Onboarding inicial: escanea tu repo automáticamente (dividiendo en 2–6 subagentes paralelos si supera 40 archivos) o ingiere un <code>.md</code> / URL pública, y entrega el contexto en documento, solo pantalla o formato a medida.</td>
+                  <td><em>"Ejecutá <code>hv_contexto</code>"</em> (te pregunta si escanear el repo y cómo querés el resultado).</td>
                 </tr>
                 <tr>
                   <td><code>hv_conectar_repos</code></td>
