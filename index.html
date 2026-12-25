@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -384,19 +384,31 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
             </ol>
           </div>
 
-          <div class="scan-gallery">
-            <figure class="scan-figure">
-              <img src="assets/hv-contexto-q1.png" alt="Paso 1 de hv_contexto: pregunta si escanear el repositorio automáticamente" loading="lazy" />
-              <figcaption><strong>1/3 · Escaneo inteligente:</strong> al escribir <code>hv_contexto</code> te pregunta si querés escanear el repo automáticamente o sumar un <code>.md</code> / URL.</figcaption>
-            </figure>
-            <figure class="scan-figure">
-              <img src="assets/hv-contexto-q2.png" alt="Paso 2 de hv_contexto: elegir guardar documento .md, solo imprimir en pantalla o formato personalizado" loading="lazy" />
-              <figcaption><strong>2/3 · Salida a elección:</strong> elegís guardar en un documento <code>.md</code>, solo imprimir en pantalla o una acción personalizada.</figcaption>
-            </figure>
-            <figure class="scan-figure">
-              <img src="assets/hv-contexto-scan.png" alt="Paso 3 de hv_contexto: contando archivos del repositorio para decidir cuántos subagentes usar" loading="lazy" />
-              <figcaption><strong>3/3 · Escaneo en vivo:</strong> cuenta los archivos reales del repo para dividir en 1, 2–3 o 4–6 subagentes y consolidar todo en 1 sola llamada.</figcaption>
-            </figure>
+          <div class="scan-carousel" data-scan-carousel>
+            <div class="scan-carousel-tabs" role="tablist" aria-label="Pasos de hv_contexto">
+              <button type="button" class="scan-tab is-active" data-slide="0" role="tab" aria-selected="true">1 · Escaneo</button>
+              <button type="button" class="scan-tab" data-slide="1" role="tab" aria-selected="false">2 · Salida</button>
+              <button type="button" class="scan-tab" data-slide="2" role="tab" aria-selected="false">3 · En vivo</button>
+            </div>
+            <div class="scan-slides">
+              <figure class="scan-slide is-active" data-slide-panel="0">
+                <img src="assets/hv-contexto-q1.png" alt="Paso 1 de hv_contexto: pregunta si escanear el repositorio automáticamente" />
+                <figcaption><strong>1/3 · Escaneo inteligente:</strong> al escribir <code>hv_contexto</code> te pregunta si querés escanear el repo automáticamente o sumar un <code>.md</code> / URL.</figcaption>
+              </figure>
+              <figure class="scan-slide" data-slide-panel="1" hidden>
+                <img src="assets/hv-contexto-q2.png" alt="Paso 2 de hv_contexto: elegir guardar documento .md, solo imprimir en pantalla o formato personalizado" loading="lazy" />
+                <figcaption><strong>2/3 · Salida a elección:</strong> elegís guardar en un documento <code>.md</code>, solo imprimir en pantalla o una acción personalizada.</figcaption>
+              </figure>
+              <figure class="scan-slide" data-slide-panel="2" hidden>
+                <img src="assets/hv-contexto-scan.png" alt="Paso 3 de hv_contexto: contando archivos del repositorio para decidir cuántos subagentes usar" loading="lazy" />
+                <figcaption><strong>3/3 · Escaneo en vivo:</strong> cuenta los archivos reales del repo para dividir en 1, 2–3 o 4–6 subagentes y consolidar todo en 1 sola llamada.</figcaption>
+              </figure>
+            </div>
+            <div class="scan-carousel-nav">
+              <button type="button" class="scan-nav-btn" data-scan-prev aria-label="Captura anterior">← Anterior</button>
+              <span class="scan-counter" data-scan-counter>1 / 3</span>
+              <button type="button" class="scan-nav-btn" data-scan-next aria-label="Siguiente captura">Siguiente →</button>
+            </div>
           </div>
         </div>
 
@@ -637,6 +649,6 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

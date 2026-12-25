@@ -333,4 +333,34 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     resultBox.hidden = false;
     modal.hidden = false;
   };
+
+  // Carrusel interactivo de capturas de hv_contexto
+  document.querySelectorAll('[data-scan-carousel]').forEach((carousel) => {
+    const tabs = [...carousel.querySelectorAll('[data-slide]')];
+    const panels = [...carousel.querySelectorAll('[data-slide-panel]')];
+    const counter = carousel.querySelector('[data-scan-counter]');
+    const prevBtn = carousel.querySelector('[data-scan-prev]');
+    const nextBtn = carousel.querySelector('[data-scan-next]');
+    if (!tabs.length || !panels.length) return;
+    let idx = 0;
+
+    const show = (nextIdx) => {
+      idx = (nextIdx + panels.length) % panels.length;
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p, i) => {
+        const active = i === idx;
+        p.classList.toggle('is-active', active);
+        p.hidden = !active;
+      });
+      if (counter) counter.textContent = `${idx + 1} / ${panels.length}`;
+    };
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    prevBtn?.addEventListener('click', () => show(idx - 1));
+    nextBtn?.addEventListener('click', () => show(idx + 1));
+  });
 })();
