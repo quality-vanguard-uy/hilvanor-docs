@@ -1,18 +1,24 @@
 # Hilvanor — Checkpoint-Driven QA Governance & PR Security MCP Server
 
-[![Website](https://img.shields.io/badge/Website-hilvanor.qualityvanguard.dev-f59e0b)](https://hilvanor.qualityvanguard.dev/)
+[![Website](https://img.shields.io/badge/Website-hilvanor.qualityvanguard.dev-f59e0b)](https://hilvanor.qualityvanguard.dev/?lang=en)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%202025--03--26-10b981)](https://mcp.qualityvanguard.dev/health)
-[![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20ES%20%7C%20PT%2B-3b82f6)](https://hilvanor.qualityvanguard.dev/#uso)
+[![No AI API Key](https://img.shields.io/badge/IDE%20Mode-No%20External%20API%20Key-10b981)](https://hilvanor.qualityvanguard.dev/?lang=en#uso)
+[![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20ES%20%7C%20PT%2B-3b82f6)](https://hilvanor.qualityvanguard.dev/?lang=en#uso)
 
 **Hilvanor** (by [Quality Vanguard](https://qualityvanguard.dev/)) is a hosted **Remote MCP Server** that brings engineering discipline, automated QA governance, and read-only Pull Request security auditing directly into **VS Code, Cursor, Windsurf, Claude Code, Antigravity (`agy`), Gemini CLI, and OpenAI Codex**.
 
 - **Remote MCP Endpoint (Streamable HTTP):** `https://mcp.qualityvanguard.dev/mcp`
-- **Free 3-Day Trial (no credit card) & Plans:** [hilvanor.qualityvanguard.dev/#planes](https://hilvanor.qualityvanguard.dev/#planes)
-- **BYOK (Bring Your Own Key):** Use your own Gemini, Anthropic (Claude), or OpenAI API key. Keys and source diffs are processed statelessly in memory and **never stored or logged**.
+- **No external AI API key required (Hybrid Host-LLM Mode):** Connect with just your `X-QV-License-Key` — Hilvanor runs deterministic security guards server-side and executes specialist reviewer workflows directly on your existing IDE subscription (`$0` extra AI API cost).
+- **Optional BYOK for CI/CD:** Pass `X-LLM-Key` (Gemini, Anthropic, or OpenAI) to run the 3 read-only auditors in parallel server-side (e.g. GitHub Actions + SARIF 2.1.0). Keys and diffs are processed statelessly in memory and **never stored or logged**.
+- **Free 3-Day Trial (no credit card) & Plans:** [hilvanor.qualityvanguard.dev/?lang=en#planes](https://hilvanor.qualityvanguard.dev/?lang=en#planes)
+
+<p align="center">
+  <img src="./assets/hv-pr-check-verdict.png" alt="Hilvanor hv_pr_check real read-only PR audit verdict" width="540" />
+</p>
 
 ---
 
-## Quick Setup
+## Quick Setup (60 seconds · No AI API Key Needed)
 
 ### VS Code / GitHub Copilot (`.vscode/mcp.json`)
 ```json
@@ -23,8 +29,6 @@
       "url": "https://mcp.qualityvanguard.dev/mcp",
       "headers": {
         "X-QV-License-Key": "<YOUR_QV_LICENSE_KEY>",
-        "X-LLM-Provider": "gemini",
-        "X-LLM-Key": "<YOUR_GEMINI_CLAUDE_OR_OPENAI_API_KEY>",
         "X-HV-Lang": "en"
       }
     }
@@ -40,8 +44,6 @@
       "url": "https://mcp.qualityvanguard.dev/mcp",
       "headers": {
         "X-QV-License-Key": "<YOUR_QV_LICENSE_KEY>",
-        "X-LLM-Provider": "gemini",
-        "X-LLM-Key": "<YOUR_API_KEY>",
         "X-HV-Lang": "en"
       }
     }
@@ -53,10 +55,10 @@
 ```bash
 claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
   --header "X-QV-License-Key: <YOUR_QV_LICENSE_KEY>" \
-  --header "X-LLM-Provider: gemini" \
-  --header "X-LLM-Key: <YOUR_API_KEY>" \
   --header "X-HV-Lang: en"
 ```
+
+> **Optional BYOK (for headless CI/CD):** Add `"X-LLM-Provider": "gemini"` (or `"anthropic"` / `"openai"`) and `"X-LLM-Key": "<YOUR_API_KEY>"` to `headers`.
 
 ---
 
@@ -65,8 +67,8 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
 | Tool | Purpose |
 |---|---|
 | `hv_cuenta` | Check license status, daily/monthly usage, switch language (`en`/`es`/`pt`...), and open the billing/cancellation portal (**0 quota, no API key required**). |
-| `hv_contexto` | Company onboarding interview from description, `.md`, or public URL (with anti-SSRF protection). |
-| `hv_conectar_repos` | Repository onboarding: access checks, branch naming conventions, or 3 Git-standard names + visibility + license for new repos. |
+| `hv_contexto` | Company & repo onboarding: smart codebase scanning (auto-scales to parallel subagents on large repos) or ingestion from `.md` / public URL (with anti-SSRF protection). |
+| `hv_conectar_repos` | Repository onboarding: access checks (`read` \| `write-local` \| `write+pr`), branch naming conventions, or 3 Git-standard names + visibility + license for new repos. |
 | `hv_proponer_arquitectura` | Software Architect: detects existing vs greenfield repos and proposes 3 ranked options + `#4` custom (stack, DB, patterns, folder structure). |
 | `hv_proponer_qa` | QA Architect: proposes 3 ranked options + `#4` custom for Unit, API, E2E UI frameworks, folder layout, and POM/DRY patterns. |
 | `hv_proponer_deploy` | DevOps Architect: proposes hosting, CI/CD with manual approval gates, rollback, and Pre-Deploy Readiness checklist (never auto-deploys). |
@@ -81,7 +83,7 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
 ---
 
 ## Legal & Support
-- **Website & Pricing:** https://hilvanor.qualityvanguard.dev/
+- **Website & Pricing:** https://hilvanor.qualityvanguard.dev/?lang=en
 - **Terms of Service:** https://hilvanor.qualityvanguard.dev/terms.html
 - **Privacy Policy:** https://hilvanor.qualityvanguard.dev/privacy.html
 - **Refund Policy (14 days):** https://hilvanor.qualityvanguard.dev/refund.html

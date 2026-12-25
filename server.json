@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.quality-vanguard-uy/hilvanor",
   "title": "Hilvanor — QA Governance & PR Security MCP",
-  "description": "Checkpoint-driven QA governance, test planning & 3 read-only PR security auditors (SARIF 2.1.0).",
-  "version": "0.3.0",
-  "websiteUrl": "https://hilvanor.qualityvanguard.dev/",
+  "description": "Checkpoint-driven QA governance, test planning & 3 read-only PR security auditors (no AI API key).",
+  "version": "0.3.1",
+  "websiteUrl": "https://hilvanor.qualityvanguard.dev/?lang=en",
   "repository": {
     "url": "https://github.com/quality-vanguard-uy/hilvanor-docs",
     "source": "github"
@@ -16,20 +16,7 @@
       "headers": [
         {
           "name": "X-QV-License-Key",
-          "description": "Your Hilvanor license key (get a free 3-day trial at https://hilvanor.qualityvanguard.dev/#planes)",
-          "isRequired": true,
-          "isSecret": true
-        },
-        {
-          "name": "X-LLM-Provider",
-          "description": "BYOK model provider: gemini | anthropic | openai",
-          "isRequired": false,
-          "isSecret": false,
-          "default": "gemini"
-        },
-        {
-          "name": "X-LLM-Key",
-          "description": "Your own Gemini, Anthropic, or OpenAI API key (BYOK — processed statelessly in memory, never stored)",
+          "description": "Your Hilvanor license key (get a free 3-day trial at https://hilvanor.qualityvanguard.dev/?lang=en#planes)",
           "isRequired": true,
           "isSecret": true
         },
@@ -39,6 +26,19 @@
           "isRequired": false,
           "isSecret": false,
           "default": "en"
+        },
+        {
+          "name": "X-LLM-Provider",
+          "description": "Optional BYOK model provider for server-side CI/CD: gemini | anthropic | openai",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "gemini"
+        },
+        {
+          "name": "X-LLM-Key",
+          "description": "Optional BYOK API key (omit to use your IDE's own model at $0 extra API cost)",
+          "isRequired": false,
+          "isSecret": true
         }
       ]
     }
