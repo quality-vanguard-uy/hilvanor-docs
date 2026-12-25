@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.quality-vanguard-uy/hilvanor",
-  "title": "Hilvanor — QA Governance & PR Security MCP",
-  "description": "Checkpoint-driven QA governance, test planning & 3 read-only PR security auditors (no AI API key).",
+  "title": "Hilvanor — End-to-End AI SDLC & PR Security MCP",
+  "description": "End-to-end AI SDLC MCP: analysis, architecture, Jira, dev, QA, deploy & read-only PR audits.",
   "version": "0.3.1",
   "websiteUrl": "https://hilvanor.qualityvanguard.dev/?lang=en",
   "repository": {

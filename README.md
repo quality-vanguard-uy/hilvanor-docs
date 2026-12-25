@@ -1,11 +1,11 @@
-# Hilvanor — Checkpoint-Driven QA Governance & PR Security MCP Server
+# Hilvanor — End-to-End AI SDLC & PR Security MCP Server
 
 [![Website](https://img.shields.io/badge/Website-hilvanor.qualityvanguard.dev-f59e0b)](https://hilvanor.qualityvanguard.dev/?lang=en)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%202025--03--26-10b981)](https://mcp.qualityvanguard.dev/health)
 [![No AI API Key](https://img.shields.io/badge/IDE%20Mode-No%20External%20API%20Key-10b981)](https://hilvanor.qualityvanguard.dev/?lang=en#uso)
 [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20ES%20%7C%20PT%2B-3b82f6)](https://hilvanor.qualityvanguard.dev/?lang=en#uso)
 
-**Hilvanor** (by [Quality Vanguard](https://qualityvanguard.dev/)) is a hosted **Remote MCP Server** that brings engineering discipline, automated QA governance, and read-only Pull Request security auditing directly into **VS Code, Cursor, Windsurf, Claude Code, Antigravity (`agy`), Gemini CLI, and OpenAI Codex**.
+**Hilvanor** (by [Quality Vanguard](https://qualityvanguard.dev/)) is a hosted **Remote MCP Server** that orchestrates the **full AI software engineering lifecycle (SDLC)** — from business analysis, architecture, Jira/Linear/GitHub/Azure planning, backend/frontend development, QA automation, and release/deploy strategy to read-only Pull Request security audits — directly inside **VS Code, Cursor, Windsurf, Claude Code, Antigravity (`agy`), Gemini CLI, and OpenAI Codex**.
 
 - **Remote MCP Endpoint (Streamable HTTP):** `https://mcp.qualityvanguard.dev/mcp`
 - **No external AI API key required (Hybrid Host-LLM Mode):** Connect with just your `X-QV-License-Key` — Hilvanor runs deterministic security guards server-side and executes specialist reviewer workflows directly on your existing IDE subscription (`$0` extra AI API cost).
