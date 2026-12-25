@@ -383,10 +383,20 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
             </ol>
           </div>
 
-          <figure class="scan-figure">
-            <img src="assets/hv-contexto-scan.png" alt="Captura real de hv_contexto en Antigravity preguntando si escanear el repositorio automáticamente y cómo entregar el resultado" loading="lazy" />
-            <figcaption>Captura real en Antigravity: solo escribiendo <code>hv_contexto</code> (sin API key), el asistente pregunta si escanear el repo, elige el formato de salida y cuenta los archivos para decidir cuántos subagentes usar.</figcaption>
-          </figure>
+          <div class="scan-gallery">
+            <figure class="scan-figure">
+              <img src="assets/hv-contexto-q1.png" alt="Paso 1 de hv_contexto: pregunta si escanear el repositorio automáticamente" loading="lazy" />
+              <figcaption><strong>1/3 · Escaneo inteligente:</strong> al escribir <code>hv_contexto</code> te pregunta si querés escanear el repo automáticamente o sumar un <code>.md</code> / URL.</figcaption>
+            </figure>
+            <figure class="scan-figure">
+              <img src="assets/hv-contexto-q2.png" alt="Paso 2 de hv_contexto: elegir guardar documento .md, solo imprimir en pantalla o formato personalizado" loading="lazy" />
+              <figcaption><strong>2/3 · Salida a elección:</strong> elegís guardar en un documento <code>.md</code>, solo imprimir en pantalla o una acción personalizada.</figcaption>
+            </figure>
+            <figure class="scan-figure">
+              <img src="assets/hv-contexto-scan.png" alt="Paso 3 de hv_contexto: contando archivos del repositorio para decidir cuántos subagentes usar" loading="lazy" />
+              <figcaption><strong>3/3 · Escaneo en vivo:</strong> cuenta los archivos reales del repo para dividir en 1, 2–3 o 4–6 subagentes y consolidar todo en 1 sola llamada.</figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="tools-ref">
