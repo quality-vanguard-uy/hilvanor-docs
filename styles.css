@@ -714,15 +714,15 @@ button.price-btn { width: 100%; cursor: pointer; }
 }
 .scan-slide {
   margin: 0;
-  background: #1f1f1f;
+  background: #090d16;
 }
 .scan-slide[hidden] { display: none !important; }
 .scan-slide img {
   display: block;
   width: 100%;
-  max-height: 450px;
-  object-fit: contain;
-  background: #1f1f1f;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #090d16;
 }
 .scan-slide figcaption {
   padding: 0.75rem 1rem;
