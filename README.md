@@ -62,11 +62,11 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
 
 ---
 
-## 13 Included MCP Tools
+## 15 Included MCP Tools
 
 | Tool | Purpose |
 |---|---|
-| `hv_cuenta` | Check license status, daily/monthly usage, switch language (`en`/`es`/`pt`...), and open the billing/cancellation portal (**0 quota, no API key required**). |
+| `hv_cuenta` | Check license status, daily/monthly usage, switch language (`en`/`es`/`pt`...), generate direct Polar.sh upgrade checkout (`upgradePlan`), and open the billing/cancellation portal (**0 quota, no API key required**). |
 | `hv_contexto` | Company & repo onboarding: smart codebase scanning (auto-scales to parallel subagents on large repos) or ingestion from `.md` / public URL (with anti-SSRF protection). |
 | `hv_conectar_repos` | Repository onboarding: access checks (`read` \| `write-local` \| `write+pr`), branch naming conventions, or 3 Git-standard names + visibility + license for new repos. |
 | `hv_proponer_arquitectura` | Software Architect: detects existing vs greenfield repos and proposes 3 ranked options + `#4` custom (stack, DB, patterns, folder structure). |
@@ -77,8 +77,16 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
 | `hv_analizar` | Business Analyst + read-only Reviewer: turns ambiguous requirements into testable acceptance criteria without inventing assumptions. |
 | `hv_responder_negocio` | Business-rules PO agent: answers open analysis questions strictly from company docs. |
 | `hv_planificar` | Generates checkpoint-based implementation plans + Criticality & Testing Matrix. |
-| `hv_auditar_checkpoint` | Runs 3 parallel read-only auditors (`auditor-tests`, `revisor-checkpoint`, `revisor-seguridad`) + deterministic hardcoded-secret scanner + SARIF 2.1.0. |
-| `hv_pr_check` | Audits any full Pull Request diff without requiring `plan.json`, outputting Markdown table + SARIF 2.1.0. |
+| `hv_materializar` | Runs the senior developer agent (`30-desarrollador`) to implement a checkpoint/task following contracts, DRY patterns, and real tests. |
+| `hv_auditar_checkpoint` | Runs 3 parallel read-only auditors (`auditor-tests`, `revisor-checkpoint`, `revisor-seguridad`) + deterministic hardcoded-secret scanner (auto-filters lockfiles) + SARIF 2.1.0. |
+| `hv_pr_check` | Audits any full Pull Request diff without requiring `plan.json` (auto-filters lockfiles), outputting Markdown table + SARIF 2.1.0. |
+| `hv_entrega_pr` | Generates ready-to-publish PR description & business report: Expected vs Observed table, checkpoint changelog, and `git revert` rollback plan. |
+
+---
+
+## Automated PR Audits in GitHub Actions (CodeRabbit-style)
+
+Copy [`examples/hilvanor-pr-check.yml`](./examples/hilvanor-pr-check.yml) into `.github/workflows/hilvanor-pr-check.yml` in any repository to automatically audit every Pull Request via Hilvanor Remote MCP, comment the 3-auditor verdict table, and upload **SARIF 2.1.0** to GitHub Code Scanning.
 
 ---
 
