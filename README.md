@@ -71,7 +71,7 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
 | `hv_conectar_repos` | Repository onboarding: access checks (`read` \| `write-local` \| `write+pr`), branch naming conventions, or 3 Git-standard names + visibility + license for new repos. |
 | `hv_proponer_arquitectura` | Software Architect: detects existing vs greenfield repos and proposes 3 ranked options + `#4` custom (stack, DB, patterns, folder structure). |
 | `hv_proponer_qa` | QA Architect: proposes 3 ranked options + `#4` custom for Unit, API, E2E UI frameworks, folder layout, and POM/DRY patterns. |
-| `hv_proponer_deploy` | DevOps Architect: proposes hosting, CI/CD with manual approval gates, rollback, and Pre-Deploy Readiness checklist (never auto-deploys). |
+| `hv_proponer_deploy` | DevOps Architect: detects existing vs greenfield infra, optionally inspects pre-release diffs (env vars, DB migrations), outputs runnable smoke checks, code vs data rollback plan, and CI/CD with manual approval gates (never auto-deploys). |
 | `hv_proponer_skills` | Agent Skills Architect: proposes creating/improving `.agents/skills/*/SKILL.md` from official docs. |
 | `hv_triage` | Read-only bug/test failure diagnosis (`bug_producto`, `test_fragil`, `ambiente_datos`, `regresion_contrato`). |
 | `hv_analizar` | Business Analyst + read-only Reviewer: turns ambiguous requirements into testable acceptance criteria without inventing assumptions. |
