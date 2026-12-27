@@ -77,7 +77,7 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
 | `hv_analizar` | Business Analyst + read-only Reviewer: turns ambiguous requirements into testable acceptance criteria without inventing assumptions. |
 | `hv_responder_negocio` | Business-rules PO agent: answers open analysis questions strictly from company docs. |
 | `hv_planificar` | Generates checkpoint-based implementation plans + Criticality & Testing Matrix. |
-| `hv_materializar` | Runs the senior developer agent (`30-desarrollador`) to implement a checkpoint/task following contracts, DRY patterns, and real tests. |
+| `hv_materializar` | Runs the senior developer agent to implement a checkpoint/task following contracts, DRY patterns, and real tests. |
 | `hv_auditar_checkpoint` | Runs 3 parallel read-only auditors (`auditor-tests`, `revisor-checkpoint`, `revisor-seguridad`) + deterministic hardcoded-secret scanner (auto-filters lockfiles) + SARIF 2.1.0. |
 | `hv_pr_check` | Audits any full Pull Request diff without requiring `plan.json` (auto-filters lockfiles), outputting Markdown table + SARIF 2.1.0. |
 | `hv_entrega_pr` | Generates ready-to-publish PR description & business report: Expected vs Observed table, checkpoint changelog, and `git revert` rollback plan. |
