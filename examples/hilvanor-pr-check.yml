@@ -1,0 +1,95 @@
+# Hilvanor Remote MCP — QA & Security PR Check (Turnkey GitHub Action)
+# Copy this file to `.github/workflows/hilvanor-pr-check.yml` in your repository.
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   - QV_LICENSE_KEY  (from https://hilvanor.qualityvanguard.dev/#planes)
+#   - LLM_API_KEY     (your Gemini, Anthropic, or OpenAI API key — BYOK, never stored)
+# Optional repository variable:
+#   - LLM_PROVIDER    (gemini | anthropic | openai — defaults to gemini)
+#   - HV_LANG         (en | es | pt — defaults to en)
+
+name: Hilvanor QA & Security PR Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
+jobs:
+  hilvanor-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Hilvanor Read-Only PR Auditors (Remote MCP)
+        id: hilvanor
+        env:
+          QV_LICENSE_KEY: ${{ secrets.QV_LICENSE_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'gemini' }}
+          HV_LANG: ${{ vars.HV_LANG || 'en' }}
+          BASE_REF: origin/${{ github.base_ref }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const fs = require("node:fs");
+            const base = process.env.BASE_REF || "HEAD~1";
+            const diff = execFileSync("git", ["diff", `${base}...HEAD`], { encoding: "utf8", maxBuffer: 20e6 });
+            const archivos = execFileSync("git", ["diff", "--name-only", `${base}...HEAD`], { encoding: "utf8" })
+              .split(/\r?\n/).filter(Boolean);
+            (async () => {
+              const r = await fetch("https://mcp.qualityvanguard.dev/mcp", {
+                method: "POST",
+                headers: {
+                  "content-type": "application/json",
+                  "x-qv-license-key": process.env.QV_LICENSE_KEY,
+                  "x-llm-provider": process.env.LLM_PROVIDER,
+                  "x-llm-key": process.env.LLM_API_KEY,
+                  "x-hv-lang": process.env.HV_LANG
+                },
+                body: JSON.stringify({
+                  jsonrpc: "2.0",
+                  id: 1,
+                  method: "tools/call",
+                  params: { name: "hv_pr_check", arguments: { baseRef: base, diff, archivos } }
+                })
+              });
+              const j = await r.json();
+              const res = j.result?.structuredContent?.resultado;
+              if (!res) { console.error(JSON.stringify(j, null, 2)); process.exit(1); }
+              fs.writeFileSync("hilvanor-pr.md", res.markdown || "No markdown output");
+              if (res.sarif) fs.writeFileSync("hilvanor.sarif", JSON.stringify(res.sarif, null, 2));
+              if (!res.aprobado) {
+                console.error("Hilvanor PR Check BLOCKED merge due to critical/high findings.");
+                process.exitCode = 1;
+              }
+            })();
+          '
+
+      - name: Comment PR with Hilvanor Verdict
+        if: always() && hashFiles('hilvanor-pr.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          COMMENT_ID=$(gh api "repos/${REPO}/issues/${PR_NUMBER}/comments" --paginate --jq '.[] | select(.body | contains("<!-- hilvanor-pr-check -->")) | .id' | head -n 1)
+          if [ -n "$COMMENT_ID" ]; then
+            gh api --method PATCH "repos/${REPO}/issues/comments/${COMMENT_ID}" -F body=@hilvanor-pr.md >/dev/null
+          else
+            gh pr comment "${PR_NUMBER}" --body-file hilvanor-pr.md
+          fi
+
+      - name: Upload SARIF 2.1.0 to GitHub Code Scanning
+        if: always() && hashFiles('hilvanor.sarif') != ''
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: hilvanor.sarif
+          category: hilvanor-pr-check
