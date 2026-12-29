@@ -3,7 +3,7 @@
   "name": "io.github.quality-vanguard-uy/hilvanor",
   "title": "Hilvanor — End-to-End AI SDLC & PR Security MCP",
   "description": "End-to-end AI SDLC MCP: analysis, architecture, Jira, dev, QA, deploy & read-only PR audits.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "websiteUrl": "https://hilvanor.qualityvanguard.dev/?lang=en",
   "repository": {
     "url": "https://github.com/quality-vanguard-uy/hilvanor-docs",
