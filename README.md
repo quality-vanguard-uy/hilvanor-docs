@@ -12,6 +12,16 @@
 - **Optional BYOK for CI/CD:** Pass `X-LLM-Key` (Gemini, Anthropic, or OpenAI) to run the 3 read-only auditors in parallel server-side (e.g. GitHub Actions + SARIF 2.1.0). Keys and diffs are processed statelessly in memory and **never stored or logged**.
 - **Free 3-Day Trial (no credit card) & Plans:** [hilvanor.qualityvanguard.dev/?lang=en#planes](https://hilvanor.qualityvanguard.dev/?lang=en#planes)
 
+### 30-Second Demo: Requirement → Checkpoint Plan → Tested Code (`hv_analizar` → `hv_planificar` → `hv_materializar`)
+
+<p align="center">
+  <a href="https://hilvanor.qualityvanguard.dev/assets/hilvanor-video1-req-to-code.webm" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/hv-demo-req-to-code-poster.png" alt="Watch 30s Demo: Hilvanor MCP turning an ambiguous requirement into tested code" width="760" />
+  </a>
+  <br />
+  <a href="https://hilvanor.qualityvanguard.dev/assets/hilvanor-video1-req-to-code.webm"><strong>▶ Watch 30-second HD demo (WebM · 1280×720)</strong></a>
+</p>
+
 <p align="center">
   <img src="./assets/hv-pr-check-verdict.png" alt="Hilvanor hv_pr_check real read-only PR audit verdict" width="540" />
 </p>
